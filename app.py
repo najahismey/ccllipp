@@ -22,9 +22,17 @@ import sys
 # dihitung -- __file__ TIDAK bisa dipakai untuk itu saat sudah di-freeze jadi .exe
 # (lihat penjelasan BASE_DIR/ASSET_DIR di bawah).
 if getattr(sys, 'frozen', False):
-    # Folder tempat app.exe ini benar-benar berada (mis. D:\ClipOi) -- SATU-SATUNYA
-    # lokasi yang dijamin bisa ditulisi (logs, uploads, license, dll).
-    BASE_DIR = os.path.dirname(sys.executable)
+    # Windows memakai folder di dekat executable. Pada macOS, bundle .app
+    # sering berada di /Applications dan tidak boleh dipakai untuk data yang
+    # berubah; simpan di lokasi resmi per-user agar uploads/log/lisensi aman.
+    if sys.platform == 'darwin':
+        BASE_DIR = os.environ.get(
+            'CLIPOI_DATA_DIR',
+            os.path.join(os.path.expanduser('~'), 'Library', 'Application Support', 'Clipoi')
+        )
+        os.makedirs(BASE_DIR, exist_ok=True)
+    else:
+        BASE_DIR = os.path.dirname(sys.executable)
     # _internal (via sys._MEIPASS) cuma untuk baca ASET BUNDLED (ffmpeg.exe, dist/),
     # bukan untuk file yang perlu ditulis saat runtime.
     ASSET_DIR = sys._MEIPASS
