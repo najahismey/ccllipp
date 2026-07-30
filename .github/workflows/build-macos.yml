@@ -23,19 +23,23 @@ jobs:
     runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
       - name: Install macOS video tools
-        run: brew install ffmpeg deno
+        run: |
+          # Runner GitHub kadang membawa tap lama yang tidak lagi dipercaya.
+          # Ini runner sementara, sehingga aman dibersihkan sebelum install.
+          brew untap aws/tap || true
+          brew install ffmpeg deno
 
       - name: Build frontend
         run: |
@@ -51,7 +55,7 @@ jobs:
         run: python build_macos.py
 
       - name: Upload macOS application
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Clipoi-${{ runner.arch }}
           path: dist_macos/Clipoi.app
