@@ -1,0 +1,6 @@
+{
+  "name": "Clipoi Workspace",
+  "description": "AI-powered YouTube video clipper SaaS frontend with glassmorphism UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

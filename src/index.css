@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Baris sakti untuk mengaktifkan Dark Mode via class di Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Sora", sans-serif;
+  
+  --color-bg-primary: #14171A;
+  --color-surface-primary: #1D2124;
+  --color-surface-secondary: #22272B;
+  --color-border-primary: #2A2F33;
+  --color-text-primary: #F2F0EA;
+  --color-text-muted: #9BA3A8;
+  --color-accent-gold: #DDA83A;
+  --color-accent-teal: #FF1E27;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  @apply transition-colors duration-300;
+}

@@ -1,0 +1,59 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Target processor
+        required: true
+        type: choice
+        options:
+          - macos-15
+          - macos-15-intel
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Manual runs choose the target. Tag builds default to Apple Silicon.
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install macOS video tools
+        run: brew install ffmpeg deno
+
+      - name: Build frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Python build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Package Clipoi.app
+        run: python build_macos.py
+
+      - name: Upload macOS application
+        uses: actions/upload-artifact@v4
+        with:
+          name: Clipoi-${{ runner.arch }}
+          path: dist_macos/Clipoi.app
+          if-no-files-found: error
+          retention-days: 7

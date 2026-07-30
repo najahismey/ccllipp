@@ -1,0 +1,20 @@
+Flask==3.0.3
+Flask-Cors==4.0.1
+PyMySQL==1.1.1
+PyJWT==2.8.0
+Werkzeug==3.0.3
+yt-dlp==2026.7.4
+requests==2.31.0
+google-genai==0.6.0
+faster-whisper==1.0.3
+python-dotenv==1.2.2
+
+# Fitur UI Desktop
+pywebview==6.2.1
+
+# Fitur Audio Offline Analyzer
+pydub==0.25.1
+
+# Fitur Face Tracking (crop dinamis mengikuti wajah)
+mediapipe==0.10.14
+opencv-python-headless==4.10.0.84
