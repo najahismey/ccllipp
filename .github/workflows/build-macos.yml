@@ -51,6 +51,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
 
+      - name: Zip Mac App Bundle
+        run: |
+          cd dist_macos
+          ditto -c -k --sequesterRsrc --keepParent Clipoi.app Clipoi-Mac.zip
+
       - name: Package Clipoi.app
         run: python build_macos.py
 
@@ -58,6 +63,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: Clipoi-${{ runner.arch }}
-          path: dist_macos/Clipoi.app
+          path: dist_macos/Clipoi-Mac.zip
           if-no-files-found: error
           retention-days: 7
