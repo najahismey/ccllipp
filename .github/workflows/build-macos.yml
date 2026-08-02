@@ -51,13 +51,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
 
+      - name: Package Clipoi.app
+        run: python build_macos.py
+
       - name: Zip Mac App Bundle
         run: |
           cd dist_macos
           ditto -c -k --sequesterRsrc --keepParent Clipoi.app Clipoi-Mac.zip
-
-      - name: Package Clipoi.app
-        run: python build_macos.py
 
       - name: Upload macOS application
         uses: actions/upload-artifact@v6
